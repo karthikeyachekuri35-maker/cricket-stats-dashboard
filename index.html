@@ -1,0 +1,136 @@
+<link rel="stylesheet" href="style.css">
+
+<div class="app">
+
+  <header>
+    <div>
+      <h1>🧊 Smart Fridge</h1>
+      <p>Know what you have. Use what you have. Waste less.</p>
+    </div>
+
+    <button id="addFoodBtn">＋ Add Food</button>
+  </header>
+
+
+  <section class="stats">
+
+    <div class="stat-card">
+      <span>🥕</span>
+      <strong id="totalItems">0</strong>
+      <small>Total Items</small>
+    </div>
+
+    <div class="stat-card danger">
+      <span>🚨</span>
+      <strong id="urgentItems">0</strong>
+      <small>Use First</small>
+    </div>
+
+    <div class="stat-card">
+      <span>💰</span>
+      <strong id="moneySaved">₹620</strong>
+      <small>Money Saved</small>
+    </div>
+
+  </section>
+
+
+  <section class="use-first">
+
+    <div class="section-title">
+      <div>
+        <h2>🚨 Use First</h2>
+        <p>These foods should be used soon.</p>
+      </div>
+    </div>
+
+    <div id="foodList"></div>
+
+  </section>
+
+
+  <section class="quick-actions">
+
+    <button id="fridgeBtn">🧊 My Fridge</button>
+
+    <button id="shoppingBtn">🛒 Shopping List</button>
+
+    <button id="wasteBtn">📊 Waste Report</button>
+
+    <button id="refreshBtn">🔄 Refresh</button>
+
+  </section>
+
+
+  <!-- Shopping List -->
+
+  <section id="shoppingSection" class="smart-meals" style="display:none;">
+
+    <h2>🛒 Shopping List</h2>
+    <p>Items you may need to buy.</p>
+
+    <div id="shoppingList"></div>
+
+  </section>
+
+
+  <!-- Waste Report -->
+
+  <section id="wasteSection" class="smart-meals" style="display:none;">
+
+    <h2>📊 Waste Report</h2>
+    <p>Track your food-saving progress.</p>
+
+    <div id="wasteReport"></div>
+
+  </section>
+
+</div>
+
+
+<!-- Add Food Modal -->
+
+<div id="foodModal" class="modal">
+
+  <div class="modal-box">
+
+    <button id="closeModal" class="close">✕</button>
+
+    <h2>➕ Add Food</h2>
+
+    <label>Food name</label>
+
+    <input
+      id="foodName"
+      type="text"
+      placeholder="e.g. Milk"
+    >
+
+
+    <label>Quantity</label>
+
+    <input
+      id="foodQuantity"
+      type="text"
+      placeholder="e.g. 1 packet"
+    >
+
+
+    <label>Expiry date</label>
+
+    <input
+      id="foodExpiry"
+      type="date"
+    >
+
+
+    <button id="saveFood" class="save-btn">
+      Add to Fridge
+    </button>
+
+  </div>
+
+</div>
+
+
+<script src="script.js"></script>

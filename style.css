@@ -1,0 +1,171 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#f4f7fb;
+  padding:20px;
+}
+
+.app{
+  max-width:900px;
+  margin:auto;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+header h1{
+  color:#1e88e5;
+}
+
+header p{
+  color:#666;
+  margin-top:5px;
+}
+
+#addFoodBtn{
+  background:#1e88e5;
+  color:white;
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.stat-card{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.stat-card span{
+  font-size:30px;
+  display:block;
+}
+
+.stat-card strong{
+  display:block;
+  font-size:24px;
+  margin:10px 0;
+}
+
+.danger{
+  border-left:6px solid red;
+}
+
+.use-first{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.08);
+  margin-bottom:20px;
+}
+
+.section-title{
+  margin-bottom:15px;
+}
+
+.food-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px;
+  border-bottom:1px solid #eee;
+}
+
+.food-item:last-child{
+  border-bottom:none;
+}
+
+.priority{
+  color:red;
+  font-weight:bold;
+}
+
+.quick-actions{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.quick-actions button{
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  background:white;
+  cursor:pointer;
+  font-size:16px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-box{
+  background:white;
+  width:350px;
+  padding:20px;
+  border-radius:15px;
+  position:relative;
+}
+
+.modal-box h2{
+  margin-bottom:15px;
+}
+
+.modal-box label{
+  display:block;
+  margin-top:10px;
+  margin-bottom:5px;
+}
+
+.modal-box input{
+  width:100%;
+  padding:10px;
+  border:1px solid #ccc;
+  border-radius:8px;
+}
+
+.save-btn{
+  width:100%;
+  margin-top:15px;
+  padding:12px;
+  border:none;
+  background:#1e88e5;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.close{
+  position:absolute;
+  right:10px;
+  top:10px;
+  border:none;
+  background:none;
+  cursor:pointer;
+  font-size:18px;
+}
