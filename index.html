@@ -1,136 +1,736 @@
-<link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Scorer</title>
 
-<div class="app">
+<style>
+* {
+    box-sizing: border-box;
+}
 
-  <header>
-    <div>
-      <h1>🧊 Smart Fridge</h1>
-      <p>Know what you have. Use what you have. Waste less.</p>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #071e3d, #126e82);
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 42px;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    margin: 8px 0 15px;
+    font-size: 16px;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.primary {
+    background: #00d4ff;
+    color: #06202c;
+}
+
+.danger {
+    background: #ff5252;
+    color: white;
+}
+
+.success {
+    background: #35e27a;
+    color: #062c16;
+}
+
+.secondary {
+    background: white;
+    color: #123;
+}
+
+.grounds {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.ground {
+    flex: 1;
+    min-width: 250px;
+    border: 3px solid transparent;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    background: rgba(255,255,255,0.1);
+    transition: 0.2s;
+}
+
+.ground:hover {
+    transform: scale(1.02);
+}
+
+.ground.selected {
+    border-color: #00d4ff;
+}
+
+.ground img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.ground div {
+    padding: 15px;
+    text-align: center;
+}
+
+.scoreboard {
+    text-align: center;
+}
+
+.score {
+    font-size: 55px;
+    font-weight: bold;
+}
+
+.over {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.controls button {
+    min-width: 75px;
+    font-size: 20px;
+}
+
+.ball-history {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.ball {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #123;
+    font-weight: bold;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.info-box {
+    background: rgba(255,255,255,0.12);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.result {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+label {
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 32px;
+    }
+
+    .score {
+        font-size: 42px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏏 Cricket Scorer</h1>
+    <p>Simple • Fast • Smart Cricket Scoring</p>
+</header>
+
+<div class="container">
+
+<!-- SETUP -->
+<div id="setup" class="card">
+
+    <h2>🏏 Match Setup</h2>
+
+    <label>Team 1</label>
+    <input id="team1" placeholder="Enter Team 1">
+
+    <label>Team 2</label>
+    <input id="team2" placeholder="Enter Team 2">
+
+    <label>Total Overs</label>
+    <input id="totalOvers" type="number" min="1" placeholder="Example: 5">
+
+    <h2>🏟️ Choose Ground Type</h2>
+
+    <div class="grounds">
+
+        <div class="ground" id="boxGround" onclick="selectGround('box')">
+            <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=900&q=80">
+            <div>
+                <h3>📦 Box Cricket</h3>
+                <p>Indoor / enclosed cricket</p>
+            </div>
+        </div>
+
+        <div class="ground" id="circleGround" onclick="selectGround('circle')">
+            <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=900&q=80">
+            <div>
+                <h3>⭕ Circular Ground</h3>
+                <p>Traditional circular cricket ground</p>
+            </div>
+        </div>
+
     </div>
 
-    <button id="addFoodBtn">＋ Add Food</button>
-  </header>
+    <br>
 
-
-  <section class="stats">
-
-    <div class="stat-card">
-      <span>🥕</span>
-      <strong id="totalItems">0</strong>
-      <small>Total Items</small>
-    </div>
-
-    <div class="stat-card danger">
-      <span>🚨</span>
-      <strong id="urgentItems">0</strong>
-      <small>Use First</small>
-    </div>
-
-    <div class="stat-card">
-      <span>💰</span>
-      <strong id="moneySaved">₹620</strong>
-      <small>Money Saved</small>
-    </div>
-
-  </section>
-
-
-  <section class="use-first">
-
-    <div class="section-title">
-      <div>
-        <h2>🚨 Use First</h2>
-        <p>These foods should be used soon.</p>
-      </div>
-    </div>
-
-    <div id="foodList"></div>
-
-  </section>
-
-
-  <section class="quick-actions">
-
-    <button id="fridgeBtn">🧊 My Fridge</button>
-
-    <button id="shoppingBtn">🛒 Shopping List</button>
-
-    <button id="wasteBtn">📊 Waste Report</button>
-
-    <button id="refreshBtn">🔄 Refresh</button>
-
-  </section>
-
-
-  <!-- Shopping List -->
-
-  <section id="shoppingSection" class="smart-meals" style="display:none;">
-
-    <h2>🛒 Shopping List</h2>
-    <p>Items you may need to buy.</p>
-
-    <div id="shoppingList"></div>
-
-  </section>
-
-
-  <!-- Waste Report -->
-
-  <section id="wasteSection" class="smart-meals" style="display:none;">
-
-    <h2>📊 Waste Report</h2>
-    <p>Track your food-saving progress.</p>
-
-    <div id="wasteReport"></div>
-
-  </section>
+    <button class="primary" onclick="startMatch()">START MATCH 🏏</button>
 
 </div>
 
 
-<!-- Add Food Modal -->
+<!-- SCORE -->
+<div id="scoreSection" class="hidden">
 
-<div id="foodModal" class="modal">
+    <div class="card scoreboard">
 
-  <div class="modal-box">
+        <h2 id="inningsTitle">1st Innings</h2>
 
-    <button id="closeModal" class="close">✕</button>
+        <div class="score">
+            <span id="runs">0</span>/<span id="wickets">0</span>
+        </div>
 
-    <h2>➕ Add Food</h2>
+        <div class="over">
+            Overs: <span id="overs">0.0</span> /
+            <span id="maxOvers">0</span>
+        </div>
 
-    <label>Food name</label>
+        <div class="info">
 
-    <input
-      id="foodName"
-      type="text"
-      placeholder="e.g. Milk"
-    >
+            <div class="info-box">
+                <b>Batting</b>
+                <div id="battingTeam">-</div>
+            </div>
 
+            <div class="info-box">
+                <b>Target</b>
+                <div id="target">-</div>
+            </div>
 
-    <label>Quantity</label>
+            <div class="info-box">
+                <b>Ground</b>
+                <div id="groundName">-</div>
+            </div>
 
-    <input
-      id="foodQuantity"
-      type="text"
-      placeholder="e.g. 1 packet"
-    >
+        </div>
 
-
-    <label>Expiry date</label>
-
-    <input
-      id="foodExpiry"
-      type="date"
-    >
+    </div>
 
 
-    <button id="saveFood" class="save-btn">
-      Add to Fridge
-    </button>
+    <div class="card">
 
-  </div>
+        <h2>⚡ Score</h2>
+
+        <div class="controls">
+
+            <button class="primary" onclick="addRuns(0)">0</button>
+            <button class="primary" onclick="addRuns(1)">1</button>
+            <button class="primary" onclick="addRuns(2)">2</button>
+            <button class="primary" onclick="addRuns(3)">3</button>
+            <button class="primary" onclick="addRuns(4)">4</button>
+            <button class="primary" onclick="addRuns(5)">5</button>
+            <button class="primary" onclick="addRuns(6)">6</button>
+
+            <button class="danger" onclick="wicket()">❌ OUT</button>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>🏏 Ball History</h2>
+        <div id="ballHistory" class="ball-history"></div>
+
+    </div>
+
+
+    <div id="outCard" class="card hidden">
+
+        <h2>❌ How was the batter out?</h2>
+
+        <select id="dismissal">
+
+            <option value="">Select dismissal</option>
+
+            <option value="Bowled">Bowled</option>
+            <option value="Caught">Caught</option>
+            <option value="Run Out">Run Out</option>
+            <option value="Stumped">Stumped</option>
+            <option value="LBW">LBW</option>
+
+            <option id="boxDismissal" value="Hit Wicket">
+                Hit Wicket
+            </option>
+
+            <option id="circleDismissal" value="Caught Behind">
+                Caught Behind
+            </option>
+
+            <option value="Other">Other</option>
+
+        </select>
+
+        <div id="otherOutBox" class="hidden">
+
+            <label>Enter other type of out</label>
+
+            <input id="otherOut" placeholder="Enter dismissal">
+
+        </div>
+
+        <button class="danger" onclick="confirmWicket()">
+            CONFIRM OUT
+        </button>
+
+    </div>
+
+
+    <div id="inningsButtonCard" class="card hidden">
+
+        <h2>🏁 Innings Complete</h2>
+
+        <button class="success" onclick="startSecondInnings()">
+            START SECOND INNINGS →
+        </button>
+
+    </div>
+
+
+    <div id="resultCard" class="card hidden">
+
+        <div class="result" id="result"></div>
+
+        <button class="primary" onclick="location.reload()">
+            🔄 NEW MATCH
+        </button>
+
+    </div>
+
+</div>
 
 </div>
 
 
-<script src="script.js"></script>
+<script>
+
+let groundType = "";
+let teamA = "";
+let teamB = "";
+
+let innings = 1;
+
+let runs = 0;
+let wickets = 0;
+let balls = 0;
+
+let firstInningsScore = 0;
+
+let totalOvers = 0;
+
+let pendingWicket = false;
+
+function selectGround(type) {
+
+    groundType = type;
+
+    document.getElementById("boxGround").classList.remove("selected");
+    document.getElementById("circleGround").classList.remove("selected");
+
+    if(type === "box") {
+
+        document.getElementById("boxGround")
+            .classList.add("selected");
+
+        document.getElementById("groundName")
+            .textContent = "Box Cricket";
+
+    } else {
+
+        document.getElementById("circleGround")
+            .classList.add("selected");
+
+        document.getElementById("groundName")
+            .textContent = "Circular Ground";
+    }
+}
+
+
+function startMatch() {
+
+    teamA = document.getElementById("team1").value.trim();
+    teamB = document.getElementById("team2").value.trim();
+
+    totalOvers = Number(
+        document.getElementById("totalOvers").value
+    );
+
+    if(!teamA || !teamB) {
+        alert("Please enter both team names.");
+        return;
+    }
+
+    if(!totalOvers || totalOvers < 1) {
+        alert("Please enter total overs.");
+        return;
+    }
+
+    if(!groundType) {
+        alert("Please select a ground type.");
+        return;
+    }
+
+    document.getElementById("setup")
+        .classList.add("hidden");
+
+    document.getElementById("scoreSection")
+        .classList.remove("hidden");
+
+    document.getElementById("maxOvers")
+        .textContent = totalOvers;
+
+    document.getElementById("battingTeam")
+        .textContent = teamA;
+
+    document.getElementById("inningsTitle")
+        .textContent = "1st Innings — " + teamA;
+
+    document.getElementById("target")
+        .textContent = "-";
+
+    updateScore();
+}
+
+
+function addRuns(value) {
+
+    if(pendingWicket) return;
+
+    if(isInningsOver()) return;
+
+    runs += value;
+    balls++;
+
+    addBall(value);
+
+    updateScore();
+
+    checkEnd();
+}
+
+
+function addBall(value) {
+
+    const history =
+        document.getElementById("ballHistory");
+
+    const ball =
+        document.createElement("div");
+
+    ball.className = "ball";
+
+    ball.textContent = value;
+
+    history.appendChild(ball);
+}
+
+
+function wicket() {
+
+    if(pendingWicket) return;
+
+    if(isInningsOver()) return;
+
+    pendingWicket = true;
+
+    document.getElementById("outCard")
+        .classList.remove("hidden");
+
+    document.getElementById("dismissal")
+        .value = "";
+
+    document.getElementById("otherOutBox")
+        .classList.add("hidden");
+}
+
+
+document.getElementById("dismissal")
+    .addEventListener("change", function() {
+
+        if(this.value === "Other") {
+
+            document.getElementById("otherOutBox")
+                .classList.remove("hidden");
+
+        } else {
+
+            document.getElementById("otherOutBox")
+                .classList.add("hidden");
+
+        }
+
+    });
+
+
+function confirmWicket() {
+
+    const dismissal =
+        document.getElementById("dismissal").value;
+
+    if(!dismissal) {
+
+        alert("Please select how the batter was out.");
+
+        return;
+    }
+
+    let finalDismissal = dismissal;
+
+    if(dismissal === "Other") {
+
+        finalDismissal =
+            document.getElementById("otherOut").value.trim();
+
+        if(!finalDismissal) {
+
+            alert("Please enter the type of out.");
+
+            return;
+        }
+    }
+
+    wickets++;
+    balls++;
+
+    addBall("W");
+
+    document.getElementById("outCard")
+        .classList.add("hidden");
+
+    pendingWicket = false;
+
+    updateScore();
+
+    alert("Wicket! Out by: " + finalDismissal);
+
+    checkEnd();
+}
+
+
+function updateScore() {
+
+    document.getElementById("runs")
+        .textContent = runs;
+
+    document.getElementById("wickets")
+        .textContent = wickets;
+
+    const completeOvers =
+        Math.floor(balls / 6);
+
+    const remainingBalls =
+        balls % 6;
+
+    document.getElementById("overs")
+        .textContent =
+        completeOvers + "." + remainingBalls;
+}
+
+
+function isInningsOver() {
+
+    if(balls >= totalOvers * 6)
+        return true;
+
+    if(wickets >= 10)
+        return true;
+
+    if(
+        innings === 2 &&
+        runs >= firstInningsScore + 1
+    )
+        return true;
+
+    return false;
+}
+
+
+function checkEnd() {
+
+    if(innings === 2 &&
+       runs >= firstInningsScore + 1) {
+
+        finishMatch();
+        return;
+    }
+
+    if(balls >= totalOvers * 6 ||
+       wickets >= 10) {
+
+        if(innings === 1) {
+
+            document.getElementById("inningsButtonCard")
+                .classList.remove("hidden");
+
+        } else {
+
+            finishMatch();
+
+        }
+    }
+}
+
+
+function startSecondInnings() {
+
+    firstInningsScore = runs;
+
+    innings = 2;
+
+    runs = 0;
+    wickets = 0;
+    balls = 0;
+
+    document.getElementById("ballHistory")
+        .innerHTML = "";
+
+    document.getElementById("inningsButtonCard")
+        .classList.add("hidden");
+
+    document.getElementById("battingTeam")
+        .textContent = teamB;
+
+    document.getElementById("inningsTitle")
+        .textContent =
+        "2nd Innings — " + teamB;
+
+    document.getElementById("target")
+        .textContent =
+        firstInningsScore + 1;
+
+    updateScore();
+}
+
+
+function finishMatch() {
+
+    document.getElementById("resultCard")
+        .classList.remove("hidden");
+
+    let message = "";
+
+    if(runs > firstInningsScore) {
+
+        message =
+            "🏆 " + teamB +
+            " won by " +
+            (10 - wickets) +
+            " wickets!";
+
+    } else if(runs === firstInningsScore) {
+
+        message = "🤝 MATCH TIED!";
+
+    } else {
+
+        message =
+            "🏆 " + teamA +
+            " won by " +
+            (firstInningsScore - runs) +
+            " runs!";
+
+    }
+
+    document.getElementById("result")
+        .textContent = message;
+}
+
+</script>
+
+</body>
+</html>
